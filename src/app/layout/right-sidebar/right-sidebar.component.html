@@ -1,0 +1,48 @@
+﻿<aside aria-label="Dashboard tools">
+  <mat-expansion-panel class="panel" expanded #contents>
+    <mat-expansion-panel-header #heading>
+      <mat-panel-title>On this page</mat-panel-title>
+    </mat-expansion-panel-header>
+    <nav aria-label="On this page">
+      <button mat-button [class.current]="active() === 'welcome'" (click)="jump.emit('welcome')">Welcome</button>
+      <button mat-button [class.current]="active() === 'actions'" (click)="jump.emit('actions')">Actions of the day</button>
+    </nav>
+    @if (state.visible().length) {
+      <nav aria-label="Executive summary">
+        <strong>Executive summary</strong>
+        @for (widget of state.visible(); track widget.id) {
+          <button mat-button [class.current]="active() === widget.id" (click)="jump.emit(widget.id)">{{ widget.title }}</button>
+        }
+      </nav>
+    }
+  </mat-expansion-panel>
+  <mat-expansion-panel class="panel">
+    <mat-expansion-panel-header>
+      <mat-panel-title>Your app shortcuts</mat-panel-title>
+    </mat-expansion-panel-header>
+    <nav aria-label="Shortcuts">
+      <a routerLink="/reports">Reports <fv-icon name="arrow" /></a>
+      <a routerLink="/monitoring">Monitoring <fv-icon name="arrow" /></a>
+      <a routerLink="/query">Query tool <fv-icon name="arrow" /></a>
+    </nav>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="panel" expanded>
+    <mat-expansion-panel-header>
+      <mat-panel-title>Closing milestones</mat-panel-title>
+    </mat-expansion-panel-header>
+    <fv-milestones />
+  </mat-expansion-panel>
+  <mat-expansion-panel class="panel" expanded>
+    <mat-expansion-panel-header>
+      <mat-panel-title>Configure view</mat-panel-title>
+    </mat-expansion-panel-header>
+    <mat-slide-toggle [checked]="state.urgentFirst()" (change)="state.toggleUrgency()">
+      Urgent tasks first
+    </mat-slide-toggle>
+    @for (widget of widgets; track widget.id) {
+      <mat-slide-toggle [checked]="state.visible().includes(widget)" (change)="state.toggleWidget(widget.id)">
+        {{ widget.id === 'levels' ? 'Ongoing sign-offs' : widget.title }}
+      </mat-slide-toggle>
+    }
+  </mat-expansion-panel>
+</aside>

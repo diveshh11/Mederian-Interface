@@ -1,0 +1,12 @@
+﻿// Scope the theme to the embedded Material calendar, including its generated day cells.
+fv-milestones {
+  display: block;
+  mat-calendar { width: 100%; }
+  .mat-calendar-body-cell:not(.mat-calendar-body-disabled) .mat-calendar-body-cell-content {
+    background: #28745d;
+    color: white;
+    border-radius: 4px;
+    &.mat-calendar-body-selected { background: #103d32; outline: 2px solid #83b7a6; }
+  }
+  p { font-size: 13px; color: var(--green); padding: 6px 0; }
+}

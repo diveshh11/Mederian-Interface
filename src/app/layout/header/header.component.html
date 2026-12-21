@@ -1,0 +1,26 @@
+﻿<header>
+<mat-toolbar class="band">
+  <a class="brand" routerLink="/dashboard">
+    <span class="mark"></span>
+    <strong>MERIDIAN</strong>
+    <span class="product">Finance Vision</span>
+    <small>WebView</small>
+  </a>
+  <div class="time">{{ clock().time }}<br>{{ clock().label }}</div>
+  <button mat-icon-button class="icon-btn" matTooltip="Pending actions"
+          [matBadge]="actions.length" [attr.aria-label]="actions.length + ' pending actions'"
+          [matMenuTriggerFor]="tasks">
+    <fv-icon name="tasks" />
+  </button>
+  <button mat-icon-button matTooltip="My profile" class="avatar" aria-label="My profile" [matMenuTriggerFor]="profile">{{ analyst.initial }}</button>
+</mat-toolbar>
+</header>
+<mat-menu #tasks="matMenu">
+  @for (action of actions; track action.id) {
+    <a mat-menu-item [routerLink]="['/', action.id]">{{ action.label }} &middot; {{ action.count }} pending</a>
+  }
+</mat-menu>
+<mat-menu #profile="matMenu">
+  <div class="profile">{{ analyst.name }}<br>{{ analyst.role }}</div>
+  <a mat-menu-item routerLink="/support">Contact support</a>
+</mat-menu>

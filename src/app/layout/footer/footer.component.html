@@ -1,0 +1,18 @@
+﻿<footer class="band">
+  <strong><span class="mark"></span> Meridian Financial Services</strong>
+  <a class="access" routerLink="/accessibility"><fv-icon name="access" /> Accessibility</a>
+  <nav aria-label="Footer">
+    @for (group of groups; track group.heading) {
+      <section>
+        <h3>{{ group.heading }}</h3>
+        <ul>
+          @if ($first) { <li><a routerLink="/dashboard">Home</a></li> }
+          @for (page of group.links; track page) {
+            <li><a [routerLink]="['/', page]">{{ names[page] }}</a></li>
+          }
+        </ul>
+      </section>
+    }
+  </nav>
+  <div>© Meridian · {{ year }}</div>
+</footer>

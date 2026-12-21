@@ -1,0 +1,7 @@
+﻿mat-expansion-panel-header { height: auto; min-height: 66px; padding: 12px 18px; }
+mat-panel-title { min-width: 0; }
+mat-panel-title h1 { font-size: clamp(17px, 1.5vw, 23px); font-weight: 400; overflow-wrap: anywhere; }
+#actions { background: #eaf4f0; border-radius: 6px; padding: 16px; margin-top: 4px; scroll-margin-top: 12px; }
+#actions h2 { font-size: 17px; margin-bottom: 14px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }

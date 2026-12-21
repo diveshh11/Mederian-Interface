@@ -1,0 +1,15 @@
+﻿<svg viewBox="0 0 360 198" role="img" [attr.aria-label]="label() + ': ' + value() + '%'">
+  <path d="M40 172a140 140 0 0 1 280 0" fill="none" stroke="#b9d4cb" stroke-width="5" />
+  <path d="M180 32a140 140 0 0 1 140 140" fill="none" stroke="#215747" stroke-width="5" />
+  @for (tick of ticks; track tick) {
+    <line x1="52" y1="172" [attr.x2]="tick % 5 ? 63 : 72" y2="172"
+          [attr.transform]="'rotate(' + tick * 1.8 + ' 180 172)'"
+          [attr.stroke]="tick < 50 ? '#87aa9c' : '#243e37'" [attr.stroke-width]="tick % 5 ? 1.5 : 3" />
+  }
+  @for (n of labels; track n) {
+    <text x="180" y="17" [attr.transform]="'rotate(' + (n * 1.8 - 90) + ' 180 172)'">{{ n }}</text>
+  }
+  <path d="M76 172l15-9v18Z" fill="#00694e" [attr.transform]="'rotate(' + angle() + ' 180 172)'" />
+  <text x="180" y="130" class="value">{{ value() }}<tspan font-size="19">%</tspan></text>
+  <text x="180" y="169" class="label">{{ label() }}</text>
+</svg>

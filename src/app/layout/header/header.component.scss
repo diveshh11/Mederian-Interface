@@ -1,0 +1,35 @@
+﻿:host { background: white; }
+mat-toolbar, .brand { display: flex; align-items: center; }
+mat-toolbar { min-height: 82px; background: white; color: inherit; font: inherit; gap: clamp(14px, 3vw, 52px); }
+a.brand { gap: 10px; color: var(--ink); text-decoration: none; margin-right: auto; }
+strong { font-size: 19px; letter-spacing: .055em; }
+.product { border-left: 1px solid #82948f; padding-left: 14px; margin-left: 5px; font-size: 17px; }
+small { color: white; background: var(--green); border-radius: 4px; font-size: 11px; }
+small { padding: 1px 10px; }
+.time { font-size: 13px; text-align: center; }
+button.icon-btn {
+  --mat-badge-background-color: var(--green);
+  --mat-badge-text-color: white;
+  --mat-badge-text-size: 13px;
+  --mat-badge-text-weight: 700;
+  --mat-badge-container-size: 20px;
+  --mat-badge-line-height: 20px;
+  --mat-badge-container-overlap-offset: -16px -15px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 8px 6px 0 0;
+  font-size: 18px;
+}
+button.avatar { padding: 0; border: 1.5px solid; border-radius: 50%; width: 46px; height: 46px; font-weight: 600; font-size: 18px; }
+.profile { padding: 12px 16px; overflow-wrap: anywhere; }
+@media (max-width: 740px) {
+  .time, small { display: none; }
+  mat-toolbar { min-height: 72px; gap: 8px; }
+  a.brand { display: grid; grid-template-columns: auto auto; gap: 0 8px; }
+  strong { font-size: 15px; }
+  .mark { grid-row: span 2; }
+  .product { padding: 0; margin: 0; border: 0; font-size: 13px; }
+  button.avatar { width: 40px; height: 40px; }
+}

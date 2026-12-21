@@ -1,0 +1,131 @@
+﻿<main>
+  <header>
+    <div class="badge"><mat-icon>grid_view</mat-icon></div>
+    <div>
+      <h1>Element explorer</h1>
+      <p>Filter by column and select the elements to submit.</p>
+    </div>
+  </header>
+
+  <mat-card appearance="outlined">
+    <div class="summary">
+      <strong>Elements</strong>
+      <span class="count">{{ dataSource.data.length }} of {{ originalData.length }}</span>
+      <span class="hint">Scroll to see more →</span>
+    </div>
+    <div class="viewport" tabindex="0" role="region" aria-label="Elements table">
+      <table mat-table [dataSource]="dataSource" matSort>
+    <ng-container matColumnDef="select" sticky>
+      <th mat-header-cell *matHeaderCellDef>
+         <mat-checkbox
+            aria-label="Select all matching rows" (change)="masterToggle()"
+            [checked]="isAllSelected()">
+        </mat-checkbox>
+      </th>
+      <td mat-cell *matCellDef="let row">
+        <mat-checkbox
+          aria-label="Select {{ row.name }}" (change)="toggleRow(row)"
+          [checked]="selection.isSelected(row)">
+        </mat-checkbox>
+      </td>
+    </ng-container>
+
+    <ng-container
+      *ngFor="let column of columns"
+      [matColumnDef]="column">
+
+      <th
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header>
+
+        <div class="header-container">
+          <span>{{ column }}</span>
+
+          <button
+            mat-icon-button
+            attr.aria-label="Filter {{ column }}" [class.active]="filters[column].length > 0" [matMenuTriggerFor]="menu"
+            (click)="$event.stopPropagation()"
+    (mousedown)="$event.stopPropagation()">
+
+            <mat-icon>
+              filter_list
+            </mat-icon>
+
+          </button>
+
+          <mat-menu
+            #menu="matMenu">
+
+            <div
+              class="filter-panel"
+              (click)="$event.stopPropagation()">
+
+              <mat-form-field>
+
+                <input
+                  matInput
+                  placeholder="Search {{ column }}" attr.aria-label="Search {{ column }}"
+                  [(ngModel)]="
+                  filterSearch[column]">
+
+              </mat-form-field>
+
+              <div
+                *ngFor="
+                let value of
+                getFilteredOptions(column)">
+
+                <mat-checkbox
+                  [checked]="
+                  filters[column]
+                  .includes(value)"
+
+                  (change)="
+                  onFilterChange(
+                  column,
+                  value,
+                  $event.checked)">
+
+                  {{ value }}
+
+                </mat-checkbox>
+
+              </div>
+
+            </div>
+
+          </mat-menu>
+
+        </div>
+
+      </th>
+
+      <td
+        mat-cell
+        *matCellDef="let row">
+
+        {{ row[column] }}
+
+      </td>
+
+    </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+            [class.selected]="selection.isSelected(row)"></tr>
+        <tr *matNoDataRow>
+          <td class="empty" [attr.colspan]="displayedColumns.length">
+            No matches. Change a column filter.
+          </td>
+        </tr>
+      </table>
+    </div>
+    <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons
+                   aria-label="Select page of periodic elements"></mat-paginator>
+    <footer>
+      <span aria-live="polite">{{ selection.selected.length }} selected</span>
+      <button mat-flat-button (click)="submitSelectedRows()">Submit</button>
+    </footer>
+  </mat-card>
+</main>
+

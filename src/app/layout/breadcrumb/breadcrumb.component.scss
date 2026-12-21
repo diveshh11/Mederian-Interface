@@ -1,0 +1,12 @@
+﻿nav {
+  background: #e9f2ef;
+  padding: 12px max(var(--gutter), calc((100% - 1660px) / 2 + var(--gutter)));
+}
+nav a { display: inline-flex; gap: 12px; align-items: center; text-decoration: none; }
+span {
+  width: 4px;
+  height: 4px;
+  margin: 6px;
+  background: currentColor;
+  box-shadow: -6px -6px, 0 -6px, 6px -6px, -6px 0, 6px 0, -6px 6px, 0 6px, 6px 6px;
+}

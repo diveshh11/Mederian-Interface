@@ -1,0 +1,19 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* Material renders these controls inside the paginator's own view. */
+@media (max-width: 480px) {
+  app-filter-dashboard .mat-mdc-paginator-container {
+    justify-content: center;
+    padding-top: 8px;
+  }
+  app-filter-dashboard .mat-mdc-paginator-range-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  app-filter-dashboard .mat-mdc-paginator-range-label {
+    margin: 0 6px;
+  }
+}

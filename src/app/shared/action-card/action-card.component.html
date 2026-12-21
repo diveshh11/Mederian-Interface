@@ -1,0 +1,8 @@
+﻿<mat-card appearance="outlined" class="panel">
+  <p>
+    <strong>{{ task().count }}</strong> {{ task().count === 1 ? 'entity' : 'entities' }} with pending
+    @if (task().urgent) { <fv-icon name="warning" role="img" aria-label="Urgent" /> }
+  </p>
+  <h3>{{ task().label }} <span>sign-off</span></h3>
+  <a mat-flat-button class="cta" [routerLink]="['/', task().id]">Go to {{ task().label }} Sign-off <fv-icon name="levels" /></a>
+</mat-card>

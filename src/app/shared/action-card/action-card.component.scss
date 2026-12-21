@@ -1,0 +1,7 @@
+﻿mat-card { display: flex; flex-direction: column; padding: clamp(10px, 1vw, 18px); height: 100%; }
+mat-card h3 { font-size: 16px; margin: 4px 0 14px; }
+p { font-size: 14px; color: #475c56; }
+strong { color: var(--ink); font-size: 18px; }
+p fv-icon { float: right; color: var(--green); }
+span { font-weight: 400; }
+mat-card a { margin-top: auto; text-align: center; font-size: clamp(12px, 1vw, 15px); min-height: 44px; }

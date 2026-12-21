@@ -1,0 +1,27 @@
+﻿<svg viewBox="0 0 460 246" role="img" aria-label="Closing workflow and completion by stage">
+  <rect x="1" y="1" width="458" height="244" rx="4" fill="#f9fcfb" stroke="#d5e6e0" />
+  <path d="M1 1h458v30H1z" fill="#dfede7" />
+  <g fill="none" stroke="#578373" stroke-width="2">
+    <path d="M1 148H425M84 148C103 148 87 71 114 71H340Q360 71 360 99V148
+             M84 148C103 148 87 222 114 222H340Q360 222 360 198V148
+             M213 148C265 148 234 71 284 71" />
+    @for (stage of stages(); track stage.label) {
+      <path [attr.transform]="'translate(' + (stage.x - 23) + ' ' + stage.y + ')'" d="M-6-5 0 0-6 5" />
+    }
+  </g>
+  @for (stage of stages(); track stage.label) {
+    <text [attr.x]="stage.x" y="21">D+{{ $index + 1 }}</text>
+    <g [attr.transform]="'translate(' + stage.x + ' ' + stage.y + ')'">
+      @if (stage.progress === 100) {
+        <rect x="-18" y="-18" width="36" height="36" [attr.rx]="$first ? 18 : 4" fill="#267657" />
+        <path d="M-8 0-2 6 9-6" fill="none" stroke="white" stroke-width="3" />
+      } @else {
+        <rect x="-34" y="-29" width="68" height="86" rx="4" fill="#deeee8" />
+        <circle r="19" fill="white" stroke="#86b6a5" />
+        <text y="5">{{ stage.progress }}%</text>
+      }
+      <text y="36">{{ stage.label.split(' ')[0] }}</text>
+      <text y="51">{{ stage.label.split(' ')[1] }}</text>
+    </g>
+  }
+</svg>

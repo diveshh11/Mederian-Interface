@@ -1,0 +1,15 @@
+﻿<mat-expansion-panel class="panel" [expanded]="expanded()" (expandedChange)="expanded.set($event)">
+  <mat-expansion-panel-header>
+    <mat-panel-title>
+      <h1>Welcome <strong>{{ analyst.name }}</strong> !</h1>
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+  <div id="actions" tabindex="-1">
+    <h2>Actions of the day ({{ state.tasks().length }})</h2>
+    <div class="cards">
+      @for (task of state.tasks(); track task.id) {
+        <fv-action-card [task]="task" />
+      }
+    </div>
+  </div>
+</mat-expansion-panel>

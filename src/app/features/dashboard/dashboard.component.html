@@ -1,0 +1,38 @@
+﻿<button mat-button class="mobile-tools" (click)="showContents()" aria-controls="page-tools"
+        [attr.aria-expanded]="drawer.opened">
+  <fv-icon name="menu" /> Page tools
+</button>
+<mat-sidenav-container class="workspace">
+  <mat-sidenav #drawer id="page-tools" position="end" aria-label="Page tools"
+               [mode]="compact()?.matches ? 'over' : 'side'"
+               [fixedInViewport]="!!compact()?.matches"
+               [disableClose]="!compact()?.matches"
+               [opened]="!compact()?.matches">
+    @if (compact()?.matches) {
+      <button mat-icon-button class="close-tools" aria-label="Close page tools" (click)="drawer.close()">
+        <fv-icon name="close" />
+      </button>
+    }
+    <fv-right-sidebar [active]="active()" (jump)="navigate($event)" />
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <main>
+      <fv-welcome id="welcome" tabindex="-1" />
+      <ng-container [ngTemplateOutlet]="back" />
+      <section class="summary" aria-label="Executive summary">
+        @for (widget of state.visible(); track widget.id) {
+          <fv-summary-card [id]="widget.id" tabindex="-1" [widget]="widget"
+                           (dismiss)="state.toggleWidget(widget.id)" />
+          @if ($even === false || $last) {
+            <ng-container [ngTemplateOutlet]="back" />
+          }
+        } @empty {
+          <button mat-button class="restore" (click)="showContents()">Open Configure view to restore hidden cards</button>
+        }
+      </section>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+<ng-template #back>
+  <button mat-button class="back" (click)="showContents()">Back to table of contents <fv-icon name="arrow" /></button>
+</ng-template>

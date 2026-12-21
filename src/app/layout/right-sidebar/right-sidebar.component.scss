@@ -1,0 +1,28 @@
+﻿aside { display: grid; gap: 18px; font-size: 14px; }
+mat-expansion-panel-header, mat-expansion-panel-header.mat-expanded { padding-inline: 14px; height: 46px; }
+mat-panel-title { font-size: 16px; font-weight: 600; }
+nav { display: grid; border-left: 2px solid var(--green); padding-left: 8px; margin: 6px 0; }
+nav + nav { margin-top: 14px; }
+nav button {
+  justify-content: start;
+  text-align: left;
+  padding: 0 4px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  --mdc-text-button-container-height: 32px;
+  --mat-text-button-touch-target-display: none;
+}
+button.current { text-decoration: none; color: var(--ink); font-weight: 600; }
+nav a { padding: 5px 0; }
+mat-slide-toggle.mat-mdc-slide-toggle {
+  display: block;
+  margin-block: 12px;
+  --mdc-switch-selected-track-color: var(--green);
+  --mdc-switch-selected-hover-track-color: var(--green);
+  --mdc-switch-selected-focus-track-color: var(--green);
+  --mdc-switch-selected-pressed-track-color: var(--green);
+  --mdc-switch-selected-icon-color: var(--green);
+}
+@media (pointer: coarse) {
+  nav button { --mdc-text-button-container-height: 48px; }
+}

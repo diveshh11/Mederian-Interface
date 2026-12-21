@@ -1,0 +1,3 @@
+﻿<mat-calendar [headerComponent]="header" [startAt]="start" [dateFilter]="isMilestone"
+              [selected]="selected()" (selectedChange)="selected.set($event)" />
+<p aria-live="polite">{{ message() }}</p>

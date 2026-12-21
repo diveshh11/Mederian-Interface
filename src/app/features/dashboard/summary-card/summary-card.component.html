@@ -1,0 +1,40 @@
+﻿<mat-card appearance="outlined" class="panel">
+  <header>
+    <fv-icon [name]="widget().icon" />
+    <h2>{{ widget().title }}</h2>
+    <button mat-icon-button matTooltip="Hide card" [attr.aria-label]="'Hide ' + widget().title" (click)="dismiss.emit()">
+      <fv-icon name="close" />
+    </button>
+  </header>
+  <mat-card-content class="body">
+    @switch (widget().id) {
+      @case ('overview') {
+        <div class="chart"><fv-workflow-diagram [stages]="stages" /></div>
+        <h3>Closing workflow</h3>
+        <p>Equities and Credit Risk are complete. Trial Balance and Levels are the next steps in the closing process.</p>
+        <p>Review the pending entities in each stage. Once all checks are complete, the final sign-off can begin.</p>
+      }
+      @case ('levels') {
+        <div class="chart"><fv-donut-chart [data]="quality" /></div>
+        <p>Review the quality of the Levels data for each entity before you sign off.</p>
+        <div class="callout">
+          Within your reporting scope
+          <strong>{{ remaining }} entities with Levels data remaining to sign off</strong>
+          <a mat-flat-button class="cta" routerLink="/levels">Go to Levels Sign-off <fv-icon name="levels" /></a>
+        </div>
+      }
+      @case ('fixes') {
+        <fv-gauge-chart [value]="ratios.fixes.percent" [label]="ratios.fixes.label" />
+        <h3>SMART Fixes</h3>
+        <p>{{ ratios.fixes.percent }}% of records required a correction during this closing period.</p>
+        <p>Check the source data for recurring adjustments before completing the next reporting cycle.</p>
+      }
+      @case ('controls') {
+        <fv-gauge-chart [value]="ratios.controls.percent" [label]="ratios.controls.label" />
+        <h3>Controls requiring attention</h3>
+        <p>{{ ratios.controls.percent }}% of the controls in this review are failing.</p>
+        <p>Review the exceptions with the responsible teams and rerun the checks before final sign-off.</p>
+      }
+    }
+  </mat-card-content>
+</mat-card>

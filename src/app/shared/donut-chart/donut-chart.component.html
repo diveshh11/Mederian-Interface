@@ -1,0 +1,20 @@
+﻿<div class="plot">
+  <svg viewBox="0 0 220 220" role="img" aria-label="Entities by sign-off quality">
+    @for (part of segments(); track part.label) {
+      <circle cx="110" cy="110" r="87" fill="none" stroke-width="42" pathLength="100"
+              [attr.stroke]="part.color" [attr.stroke-dashoffset]="-part.start"
+              [attr.stroke-dasharray]="part.size + ' ' + (100 - part.size)">
+        <title>{{ part.label }}: {{ part.count }}</title>
+      </circle>
+    }
+    <text x="110" y="94" class="count">{{ data().at(0)?.count ?? 0 }}</text>
+    <text x="110" y="114">entities with</text>
+    <text x="110" y="131" font-weight="600">sign-off</text>
+    <text x="110" y="148" font-weight="600">already done</text>
+  </svg>
+  <ul>
+    @for (part of segments(); track part.label) {
+      <li><span [style.background]="part.color"></span>{{ part.label }} ({{ part.count }})</li>
+    }
+  </ul>
+</div>

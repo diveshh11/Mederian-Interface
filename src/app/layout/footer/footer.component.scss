@@ -1,0 +1,10 @@
+﻿:host { background: white; border-top: 2px solid var(--line); }
+footer { padding-block: 20px; font-size: 14px; }
+strong, .access { display: flex; align-items: center; gap: 10px; }
+.access { width: fit-content; margin: 15px auto 26px; }
+nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-inline: 7%; }
+section h3 { border-left: 2px solid var(--green); padding-left: 9px; font-size: 16px; }
+ul { margin: 8px 0; padding-left: 22px; line-height: 1.9; }
+div { text-align: right; font-size: 12px; margin-top: 16px; }
+@media (max-width: 850px) { nav { grid-template-columns: 1fr 1fr; margin: 0; } }
+@media (max-width: 390px) { nav { grid-template-columns: 1fr; } }
