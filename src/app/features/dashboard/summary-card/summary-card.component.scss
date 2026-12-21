@@ -8,3 +8,6 @@ mat-card-content.body { display: flex; flex-direction: column; gap: 16px; flex: 
 .callout { padding: 14px; margin-top: auto; background: #f4f8f6; border: 1px solid #dde8e3; border-radius: 6px; }
 strong { display: block; margin: 4px 0 14px; }
 p { color: #354b45; }
+
+button.grip { cursor: grab; touch-action: none; color: var(--green); }
+button.grip:active { cursor: grabbing; }

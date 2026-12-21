@@ -30,6 +30,7 @@ mat-sidenav.mat-drawer-side {
 fv-right-sidebar { display: block; padding: 4px 10px 10px; }
 fv-summary-card, fv-welcome { display: block; scroll-margin-top: 14px; }
 .summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(18px, 2.3vw, 40px); }
+.summary button.back { grid-row: var(--row); }
 button.back, button.restore {
   justify-self: start;
   text-decoration: underline;
@@ -46,5 +47,8 @@ button.close-tools { display: block; margin: 4px 6px 0 auto; }
 }
 @media (max-width: 740px) {
   .summary { grid-template-columns: 1fr; row-gap: 18px; }
-  .summary button.back { margin: 4px 0; }
+  .summary button.back { grid-row: var(--mobile-row); margin: 4px 0; }
 }
+
+.cdk-drag-placeholder { opacity: .3; }
+.cdk-drag-preview { box-shadow: 0 8px 24px #103c302b; }

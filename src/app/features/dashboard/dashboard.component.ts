@@ -1,3 +1,4 @@
+import { CdkDrag, CdkDropList } from '@angular/cdk/drag-drop';
 ﻿import { ChangeDetectionStrategy, Component, HostListener, inject, signal, viewChild } from '@angular/core';
 import { IconComponent } from '../../shared/icon/icon.component';
 import { DashboardState } from '../../core/dashboard-state.service';
@@ -16,7 +17,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
   selector: 'fv-dashboard',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatButtonModule, MatSidenavModule, IconComponent, NgTemplateOutlet, WelcomeComponent, SummaryCardComponent, RightSidebarComponent],
+  imports: [CdkDrag, CdkDropList, MatButtonModule, MatSidenavModule, IconComponent, NgTemplateOutlet, WelcomeComponent, SummaryCardComponent, RightSidebarComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })

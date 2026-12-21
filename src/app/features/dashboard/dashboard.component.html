@@ -19,20 +19,24 @@
     <main>
       <fv-welcome id="welcome" tabindex="-1" />
       <ng-container [ngTemplateOutlet]="back" />
-      <section class="summary" aria-label="Executive summary">
+      <section class="summary" cdkDropList cdkDropListOrientation="mixed"
+               (cdkDropListDropped)="$event.isPointerOverContainer && state.moveWidget($event.previousIndex, $event.currentIndex)" aria-label="Executive summary">
         @for (widget of state.visible(); track widget.id) {
-          <fv-summary-card [id]="widget.id" tabindex="-1" [widget]="widget"
+          <fv-summary-card cdkDrag (moveBy)="state.moveWidget($index, $index + $event)"
+                           [id]="widget.id" tabindex="-1" [widget]="widget"
                            (dismiss)="state.toggleWidget(widget.id)" />
-          @if ($even === false || $last) {
-            <ng-container [ngTemplateOutlet]="back" />
-          }
         } @empty {
           <button mat-button class="restore" (click)="showContents()">Open Configure view to restore hidden cards</button>
+        }
+        @for (widget of state.visible(); track $index) {
+          @if ($odd || $last) {
+            <ng-container [ngTemplateOutlet]="back" [ngTemplateOutletContext]="{ row: $index - ($index % 2) + 2, mobile: $index + 2 + ($index >= 2 ? 1 : 0) }" />
+          }
         }
       </section>
     </main>
   </mat-sidenav-content>
 </mat-sidenav-container>
-<ng-template #back>
-  <button mat-button class="back" (click)="showContents()">Back to table of contents <fv-icon name="arrow" /></button>
+<ng-template #back let-row="row" let-mobile="mobile">
+  <button mat-button class="back" [style.--row]="row" [style.--mobile-row]="mobile" (click)="showContents()">Back to table of contents <fv-icon name="arrow" /></button>
 </ng-template>

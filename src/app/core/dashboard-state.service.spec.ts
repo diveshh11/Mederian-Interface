@@ -20,6 +20,15 @@ describe('Dashboard preferences', () => {
     expect(restored.visible()).toEqual(original);
   });
 
+  it('persists moves across rows while keeping hidden cards in place', () => {
+    const state = new DashboardState();
+    state.toggleWidget('levels');
+    state.moveWidget(2, 0);
+    const restored = new DashboardState();
+    restored.toggleWidget('levels');
+    expect(restored.visible().map(w => w.id)).toEqual(['controls', 'levels', 'overview', 'fixes']);
+  });
+
   it('orders urgent tasks first without changing the default order', () => {
     const state = new DashboardState();
     state.toggleUrgency();
