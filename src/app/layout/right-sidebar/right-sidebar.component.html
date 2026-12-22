@@ -1,9 +1,9 @@
 ﻿<aside aria-label="Dashboard tools">
   <mat-expansion-panel class="panel" expanded #contents>
     <mat-expansion-panel-header #heading>
-      <mat-panel-title>On this page</mat-panel-title>
+      <mat-panel-title>{{ active() ? 'On this page' : 'Dashboard sections' }}</mat-panel-title>
     </mat-expansion-panel-header>
-    <nav aria-label="On this page">
+    <nav aria-label="Dashboard sections">
       <button mat-button [class.current]="active() === 'welcome'" (click)="jump.emit('welcome')">Welcome</button>
       <button mat-button [class.current]="active() === 'actions'" (click)="jump.emit('actions')">Actions of the day</button>
     </nav>

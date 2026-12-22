@@ -1,0 +1,38 @@
+.finance {
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    // Keep the page as the scroll container so the desktop sidenav sticks to the viewport.
+    overflow: visible;
+    background: transparent;
+    color: inherit;
+  }
+  mat-sidenav-content, mat-sidenav {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  mat-sidenav-content { height: auto; overflow: visible; }
+  mat-sidenav {
+    width: min(94vw, 360px);
+    background: #f7faf9;
+    color: inherit;
+  }
+  mat-sidenav.mat-drawer-side {
+    position: sticky;
+    top: 12px;
+    bottom: auto;
+    place-self: start end;
+    height: calc(100dvh - 24px);
+    width: clamp(270px, 21vw, 330px);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  fv-right-sidebar { display: block; padding: 4px 10px 10px; }
+  button.mobile-tools { display: none; }
+  button.close-tools { display: block; margin: 4px 6px 0 auto; }
+  @media (min-width: 1024px) { mat-sidenav-content { padding-right: 14px; } }
+  @media (max-width: 1023px) {
+    button.mobile-tools { display: flex; margin: -61px 0 21px auto; }
+  }
+}

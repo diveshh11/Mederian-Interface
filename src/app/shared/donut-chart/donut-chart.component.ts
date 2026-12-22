@@ -1,24 +1,34 @@
-﻿import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChartOptions } from 'chart.js';
+import { BaseChartDirective } from 'ng2-charts';
+import type { summaryData } from '../../core/finance.mock';
 
 @Component({
   selector: 'fv-donut-chart',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [BaseChartDirective],
   templateUrl: './donut-chart.component.html',
   styleUrl: './donut-chart.component.scss'
 })
 export class DonutChartComponent {
-  readonly data = input.required<readonly { label: string; count: number; color: string }[]>();
+  readonly levels = input.required<typeof summaryData.levels>();
   readonly segments = computed(() => {
-    const total = this.data().reduce((sum, item) => sum + item.count, 0);
-    // The SVG uses pathLength="100", so each slice starts at the cumulative percentage.
-    let start = 0;
-    return this.data().map(item => {
-      const size = total ? 100 * item.count / total : 0;
-      const segment = { ...item, size, start };
-      start += size;
-      return segment;
-    });
+    const { done, ready, medium, low } = this.levels();
+    return [
+      { label: 'Done', count: done, color: '#c9e1d9' },
+      { label: 'High quality & ready', count: ready, color: '#91c3ae' },
+      { label: 'Medium quality', count: medium, color: '#368369' },
+      { label: 'Low quality / incomplete', count: low, color: '#202c2a' }
+    ];
   });
+  readonly data = computed(() => ({
+    labels: this.segments().map(item => item.label),
+    datasets: [{
+      data: this.segments().map(item => item.count),
+      backgroundColor: this.segments().map(item => item.color),
+      borderWidth: 1
+    }]
+  }));
+  readonly options: ChartOptions<'doughnut'> = { cutout: '64%', animation: false };
 }

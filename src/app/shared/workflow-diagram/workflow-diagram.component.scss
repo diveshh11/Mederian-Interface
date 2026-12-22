@@ -1,2 +1,66 @@
-﻿svg { width: 100%; display: block; }
-text { text-anchor: middle; fill: #255344; font-size: 13px; font-weight: 500; }
+ol {
+  --wire: #679484;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 236px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #f8fbfa;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 12px;
+  text-align: center;
+  color: #204e40;
+}
+
+// The middle path and the two branches share the same junctions.
+ol::before, ol::after {
+  content: '';
+  position: absolute;
+  border: 2px solid var(--wire);
+}
+ol::before { inset: 79px 20% 15px; border-radius: 14px; }
+ol::after { top: 151px; left: 10%; right: 10%; border-width: 2px 0 0; }
+
+li { position: relative; z-index: 1; }
+time { display: block; background: var(--mint); line-height: 32px; font-weight: 500; }
+[aria-current] time, strong.done { background: var(--green); color: white; }
+[aria-current] strong { box-shadow: 0 0 0 4px #b6dfce; }
+
+strong {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 102px auto 6px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--green);
+}
+.done { border-radius: 7px; font-size: 20px; }
+span { display: block; line-height: 15px; text-wrap: balance; }
+
+// Levels sits above the main path and also receives an arrow from below.
+.levels strong { margin-top: 30px; }
+.levels span { position: absolute; top: 40px; width: 100%; }
+.levels::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 98px;
+  height: 54px;
+  border-left: 2px solid var(--wire);
+}
+strong::before, .levels strong::after {
+  content: '';
+  position: absolute;
+  left: -9px;
+  border: 4px solid transparent;
+  border-left: 6px solid var(--wire);
+}
+li:first-child strong::before { display: none; }
+.levels strong::after { left: auto; bottom: -11px; transform: rotate(-90deg); }

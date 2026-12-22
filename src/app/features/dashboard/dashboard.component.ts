@@ -1,41 +1,28 @@
 import { CdkDrag, CdkDropList } from '@angular/cdk/drag-drop';
-﻿import { ChangeDetectionStrategy, Component, HostListener, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, inject, output, signal, viewChild } from '@angular/core';
 import { IconComponent } from '../../shared/icon/icon.component';
 import { DashboardState } from '../../core/dashboard-state.service';
-import { MatSidenav } from '@angular/material/sidenav';
 import { NgTemplateOutlet } from '@angular/common';
-import { BreakpointObserver } from '@angular/cdk/layout';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { WelcomeComponent } from './welcome/welcome.component';
-import { RightSidebarComponent } from '../../layout/right-sidebar/right-sidebar.component';
 import { SummaryCardComponent } from './summary-card/summary-card.component';
 
 import { MatButtonModule } from '@angular/material/button';
-import { MatSidenavModule } from '@angular/material/sidenav';
 
 @Component({
   selector: 'fv-dashboard',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CdkDrag, CdkDropList, MatButtonModule, MatSidenavModule, IconComponent, NgTemplateOutlet, WelcomeComponent, SummaryCardComponent, RightSidebarComponent],
+  imports: [CdkDrag, CdkDropList, MatButtonModule, IconComponent, NgTemplateOutlet, WelcomeComponent, SummaryCardComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent {
   readonly state = inject(DashboardState);
-  readonly compact = toSignal(inject(BreakpointObserver).observe('(max-width: 1023px)'));
+  readonly showContents = output<void>();
   readonly active = signal('welcome');
   readonly welcome = viewChild.required(WelcomeComponent);
-  readonly drawer = viewChild.required(MatSidenav);
-  readonly sidebar = viewChild.required(RightSidebarComponent);
 
-  async showContents(): Promise<void> {
-    if (this.compact()?.matches) await this.drawer().open();
-    this.sidebar().focusContents();
-  }
-
-  async navigate(id: string): Promise<void> {
-    if (this.compact()?.matches) await this.drawer().close();
+  navigate(id: string): void {
     if (id === 'actions') this.welcome().expanded.set(true);
     // Let Angular update the layout after expanding the welcome panel before scrolling.
     requestAnimationFrame(() => this.scrollToSection(id));

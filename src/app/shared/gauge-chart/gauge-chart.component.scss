@@ -1,4 +1,5 @@
-﻿svg { display: block; width: min(100%, 385px); margin: auto; }
-text { text-anchor: middle; font-size: 14px; fill: #25493e; }
-.value { font-size: 32px; font-weight: 600; fill: var(--ink); }
-.label { font-size: 16px; font-weight: 500; }
+:host { display: block; width: min(100%, 340px); margin: 8px auto 0; }
+.plot { position: relative; }
+.reading { position: absolute; inset: auto 0 0; text-align: center; color: #25493e; font-size: 14px; }
+strong { display: block; color: var(--ink); font-size: 32px; }
+.scale { display: flex; justify-content: space-between; margin-top: 6px; font-size: 13px; color: #47625a; }

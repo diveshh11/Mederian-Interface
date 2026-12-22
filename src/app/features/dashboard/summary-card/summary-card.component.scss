@@ -1,6 +1,6 @@
 ﻿mat-card { display: flex; flex-direction: column; height: 100%; }
 header { display: flex; align-items: center; padding: 4px 8px 4px 16px; gap: 10px; background: var(--mint); border-radius: 6px 6px 0 0; }
-header > fv-icon { color: var(--green); }
+header > mat-icon { color: var(--green); }
 header h2 { flex: 1; }
 mat-card-content.body { display: flex; flex-direction: column; gap: 16px; flex: 1; padding: clamp(16px, 1.8vw, 30px); }
 .chart { min-height: clamp(205px, 17vw, 265px); display: grid; align-items: center; }

@@ -1,10 +1,11 @@
-﻿import { ChangeDetectionStrategy, Component } from '@angular/core';
+﻿import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IconComponent } from '../../shared/icon/icon.component';
 import { MatMenuModule } from '@angular/material/menu';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map, timer } from 'rxjs';
-import { actions, analyst } from '../../core/finance.mock';
+import { DashboardState } from '../../core/dashboard-state.service';
+import { analyst } from '../../core/finance.mock';
 
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatBadgeModule } from '@angular/material/badge';
@@ -21,7 +22,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 })
 export class HeaderComponent {
   readonly analyst = analyst;
-  readonly actions = actions;
+  readonly actions = inject(DashboardState).tasks;
 
   // Show the time immediately, then align updates with the start of each minute.
   readonly clock = toSignal(

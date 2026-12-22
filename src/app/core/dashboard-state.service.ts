@@ -1,6 +1,6 @@
 import { moveItemInArray } from '@angular/cdk/drag-drop';
 ﻿import { computed, Injectable, signal } from '@angular/core';
-import { actions, widgets, WidgetId } from './finance.mock';
+import { signoffs, summaryData, widgets, WidgetId } from './finance.mock';
 
 interface Preferences {
   urgentFirst: boolean;
@@ -39,9 +39,30 @@ export class DashboardState {
     const { order, hidden } = this.preferences();
     return order.filter(id => !hidden.includes(id)).map(id => widgets.find(w => w.id === id)!);
   });
-  readonly tasks = computed(() => this.urgentFirst()
-    ? [...actions].sort((a, b) => Number(b.urgent) - Number(a.urgent))
-    : actions);
+  readonly selectedDate = signal<Date | null>(signoffs[0].date);
+  readonly summary = signal(summaryData);
+  readonly levelsPending = computed(() => {
+    const { ready, medium, low } = this.summary().levels;
+    return ready + medium + low;
+  });
+  readonly stages = computed(() => {
+    const data = this.summary();
+    return signoffs.map(stage => {
+      const { done, pending } = stage.id === 'levels'
+        ? { done: data.levels.done, pending: this.levelsPending() }
+        : data[stage.id];
+      const total = done + pending;
+      const progress = total ? Math.floor(100 * done / total) : 0;
+      return { ...stage, done, pending, progress };
+    });
+  });
+  readonly tasks = computed(() => {
+    const actions = this.stages()
+      .filter(stage => 'urgent' in stage)
+      .filter(stage => stage.pending > 0)
+      .map(stage => ({ id: stage.id, label: stage.label, count: stage.pending, urgent: stage.urgent }));
+    return this.urgentFirst() ? actions.sort((a, b) => Number(b.urgent) - Number(a.urgent)) : actions;
+  });
 
   toggleUrgency(): void {
     this.save({ ...this.preferences(), urgentFirst: !this.urgentFirst() });

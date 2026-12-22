@@ -1,47 +1,69 @@
-﻿<mat-card appearance="outlined" class="panel">
+<mat-card appearance="outlined" class="panel">
   <header>
-    <fv-icon [name]="widget().icon" />
+    <mat-icon>{{ widget().icon }}</mat-icon>
     <h2>{{ widget().title }}</h2>
     <button mat-icon-button cdkDragHandle class="grip" matTooltip="Drag or use up/down arrows to reorder"
             [attr.aria-label]="'Move ' + widget().title + ' with up or down arrows'"
             (keydown.arrowup)="moveBy.emit(-1); $event.preventDefault()"
             (keydown.arrowdown)="moveBy.emit(1); $event.preventDefault()">
-      <svg width="18" height="24" viewBox="0 0 18 24" aria-hidden="true">
-        <path stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M6 5h0m6 0h0M6 12h0m6 0h0M6 19h0m6 0h0"/>
-      </svg>
+      <mat-icon>drag_indicator</mat-icon>
     </button>
     <button mat-icon-button matTooltip="Hide card" [attr.aria-label]="'Hide ' + widget().title" (click)="dismiss.emit()">
-      <fv-icon name="close" />
+      <mat-icon>close</mat-icon>
     </button>
   </header>
   <mat-card-content class="body">
     @switch (widget().id) {
       @case ('overview') {
-        <div class="chart"><fv-workflow-diagram [stages]="stages" /></div>
+        <div class="chart">
+          <fv-workflow-diagram [stages]="state.stages()" [selectedDate]="state.selectedDate()" />
+        </div>
         <h3>Closing workflow</h3>
-        <p>Equities and Credit Risk are complete. Trial Balance and Levels are the next steps in the closing process.</p>
-        <p>Review the pending entities in each stage. Once all checks are complete, the final sign-off can begin.</p>
+        <p>{{ completed() }} of {{ state.stages().length }} stages complete.</p>
+        @if (completed() < state.stages().length) {
+          <p>Review the pending entities in each stage before final sign-off.</p>
+        }
       }
       @case ('levels') {
-        <div class="chart"><fv-donut-chart [data]="quality" /></div>
-        <p>Review the quality of the Levels data for each entity before you sign off.</p>
-        <div class="callout">
-          Within your reporting scope
-          <strong>{{ remaining }} entities with Levels data remaining to sign off</strong>
-          <a mat-flat-button class="cta" routerLink="/levels">Go to Levels Sign-off <fv-icon name="levels" /></a>
-        </div>
+        @let levels = state.summary().levels;
+        @let remaining = state.levelsPending();
+        @if (levels.done + remaining) {
+          <div class="chart"><fv-donut-chart [levels]="levels" /></div>
+          @if (remaining) {
+            <p>Review the quality of the Levels data for each entity before you sign off.</p>
+          }
+          <div class="callout">
+            Within your reporting scope
+            <strong>
+              @if (remaining) {
+                {{ remaining }} {{ remaining === 1 ? 'entity' : 'entities' }} remaining to sign off
+              } @else {
+                All entities signed off
+              }
+            </strong>
+            <a mat-flat-button class="cta" routerLink="/levels">Go to Levels Sign-off <mat-icon iconPositionEnd>bar_chart</mat-icon></a>
+          </div>
+        } @else {
+          <p>No Levels data for this period.</p>
+        }
       }
-      @case ('fixes') {
-        <fv-gauge-chart [value]="ratios.fixes.percent" [label]="ratios.fixes.label" />
-        <h3>SMART Fixes</h3>
-        <p>{{ ratios.fixes.percent }}% of records required a correction during this closing period.</p>
-        <p>Check the source data for recurring adjustments before completing the next reporting cycle.</p>
-      }
-      @case ('controls') {
-        <fv-gauge-chart [value]="ratios.controls.percent" [label]="ratios.controls.label" />
-        <h3>Controls requiring attention</h3>
-        <p>{{ ratios.controls.percent }}% of the controls in this review are failing.</p>
-        <p>Review the exceptions with the responsible teams and rerun the checks before final sign-off.</p>
+      @default {
+        @let fixes = widget().id === 'fixes';
+        @let value = percent();
+        @if (value !== null) {
+          <fv-gauge-chart [value]="value" [label]="fixes ? 'SMART Fixes ratio' : 'Failing controls ratio'" />
+          @if (fixes) {
+            <h3>SMART Fixes</h3>
+            <p>{{ value }}% of records required a correction during this closing period.</p>
+            <p>Check the source data for recurring adjustments before completing the next reporting cycle.</p>
+          } @else {
+            <h3>Controls requiring attention</h3>
+            <p>{{ value }}% of the controls in this review are failing.</p>
+            <p>Review the exceptions with the responsible teams and rerun the checks before final sign-off.</p>
+          }
+        } @else {
+          <p>No {{ fixes ? 'records' : 'controls' }} for this period.</p>
+        }
       }
     }
   </mat-card-content>

@@ -1,4 +1,5 @@
 ﻿import { TestBed } from '@angular/core/testing';
+import { DashboardState } from '../../../core/dashboard-state.service';
 import { By } from '@angular/platform-browser';
 import { MatCalendar } from '@angular/material/datepicker';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
@@ -31,6 +32,10 @@ describe('Closing milestones', () => {
     fixture.detectChanges();
     const calendar: MatCalendar<Date> = fixture.debugElement.query(By.directive(MatCalendar)).componentInstance;
     expect(calendar.dateFilter(new Date(2026, 9, 11))).toBeTrue();
-    expect(calendar.dateFilter(new Date(2026, 9, 13))).toBeFalse();
+    expect(calendar.dateFilter(new Date(2026, 9, 13))).toBeTrue();
+    expect(calendar.dateFilter(new Date(2026, 9, 17))).toBeFalse();
+    calendar.selectedChange.emit(new Date(2026, 9, 13));
+    expect(TestBed.inject(DashboardState).selectedDate()).toEqual(new Date(2026, 9, 13));
+    expect(fixture.componentInstance.message()).toBe('Reconcile trial balance');
   });
 });

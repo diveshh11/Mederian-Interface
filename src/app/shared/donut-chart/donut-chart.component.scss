@@ -1,13 +1,14 @@
-﻿:host { container-type: inline-size; display: block; width: 100%; }
+:host { container-type: inline-size; display: block; width: 100%; }
 .plot { display: flex; align-items: center; justify-content: center; gap: 5%; }
-svg { width: min(57%, 240px); }
-text { fill: var(--ink); text-anchor: middle; font-size: 13px; }
-.count { font-size: 28px; font-weight: 600; }
-ul { list-style: none; padding: 0; width: 36%; font-size: 13px; }
+.ring { position: relative; width: min(54%, 240px); }
+.reading { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+strong { font-size: 28px; }
+ul { list-style: none; padding: 0; width: 41%; font-size: 13px; }
 li { display: flex; align-items: center; gap: 7px; margin-block: 8px; }
+b { margin-left: auto; }
 span { width: 12px; height: 12px; border-radius: 50%; flex: none; }
 @container (max-width: 340px) {
   .plot { flex-direction: column; }
-  svg { width: 190px; }
+  .ring { width: min(100%, 190px); }
   ul { width: auto; margin: 0; }
 }

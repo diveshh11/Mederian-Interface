@@ -3,12 +3,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DATE_LOCALE, provideNativeDateAdapter } from '@angular/material/core';
 import { MatCalendar, MatDatepickerModule } from '@angular/material/datepicker';
-import { milestones } from '../../../core/finance.mock';
+import { DashboardState } from '../../../core/dashboard-state.service';
+import { milestones, signoffs } from '../../../core/finance.mock';
 import { IconComponent } from '../../../shared/icon/icon.component';
 
 function milestone(date: Date): string | undefined {
   const key = date.getFullYear() + '-' + (date.getMonth() + 1);
-  return milestones[key]?.[date.getDate()];
+  const stage = signoffs.find(item => item.date.toDateString() === date.toDateString());
+  return stage?.milestone ?? milestones[key]?.[date.getDate()];
 }
 
 @Component({
@@ -24,8 +26,8 @@ function milestone(date: Date): string | undefined {
 export class MilestonesComponent {
   readonly header = MilestoneHeaderComponent;
   readonly fiscalStartMonth = input(4);
-  readonly start = new Date(2026, 9, 11);
-  readonly selected = signal<Date | null>(this.start);
+  readonly selected = inject(DashboardState).selectedDate;
+  readonly start = this.selected() ?? signoffs[0].date;
   readonly message = computed(() => {
     const day = this.selected();
     return day ? milestone(day) : 'No milestone selected';
